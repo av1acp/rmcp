@@ -105,7 +105,7 @@ pub fn spawn(command: &str, shell: &str, cwd: Option<&str>, pty: bool, root: boo
         None => { cmd.current_dir(sys::home()); }
     }
     let want_pty = pty && cfg!(any(target_os = "linux", target_os = "android"));
-    let mut master = None;
+    let mut master: Option<std::fs::File> = None;
     #[cfg(any(target_os = "linux", target_os = "android"))]
     if want_pty {
         use std::os::unix::process::CommandExt;
